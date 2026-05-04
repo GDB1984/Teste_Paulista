@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sonora BR - Agregador de Músicas Brasileiras
 
-## Getting Started
+Plataforma moderna de agregação de músicas focada no público jovem brasileiro, com estética urbana/neon e dark mode.
 
-First, run the development server:
+## Stack Tecnológica
+
+- **Framework**: Next.js 16 (App Router) + TypeScript
+- **Estilo**: Tailwind CSS 4 com tema dark/neon
+- **Backend/BaaS**: Supabase (autenticação + banco de dados)
+- **APIs**: Spotify Web API + YouTube Data API
+- **Estado**: Zustand
+- **Testes**: Jest + React Testing Library
+
+## Funcionalidades
+
+- **Top Hits Brasil**: Dashboard com músicas em alta no Brasil
+- **Busca**: Pesquisa por músicas, artistas e álbuns
+- **Camps**: Playlists temáticas por gêneros brasileiros (Trap, Funk, MPB, Indie BR, Sertanejo, etc.)
+- **Player Integrado**: Player com widgets oficiais do Spotify e YouTube
+- **Mobile-First**: Design responsivo com navegação adaptativa
+- **Dark Mode**: Tema escuro obrigatório com estética neon
+
+## Começando
+
+### Pré-requisitos
+
+- Node.js 20+
+- npm
+
+### Instalação
+
+```bash
+git clone https://github.com/GDB1984/sonora-br.git
+cd sonora-br
+npm install
+```
+
+### Configuração
+
+Copie o arquivo `.env.example` para `.env.local`:
+
+```bash
+cp .env.example .env.local
+```
+
+Preencha as variáveis de ambiente:
+
+- **Supabase**: Crie um projeto em [supabase.com](https://supabase.com)
+- **Spotify**: Registre um app em [developer.spotify.com](https://developer.spotify.com/dashboard)
+- **YouTube**: Crie uma API key em [console.cloud.google.com](https://console.cloud.google.com)
+
+### Desenvolvimento
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+O app estará disponível em [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Testes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test
+```
 
-## Learn More
+### Build
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estrutura do Projeto
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/                    # App Router pages
+│   ├── page.tsx           # Home/Dashboard
+│   ├── search/            # Busca
+│   ├── artist/[id]/       # Página do artista
+│   ├── album/[id]/        # Página do álbum
+│   ├── camps/             # Playlists temáticas
+│   └── api/               # Route handlers (Spotify, YouTube)
+├── components/
+│   ├── layout/            # Navbar
+│   ├── cards/             # TrackCard, ArtistCard, CampCard
+│   ├── player/            # Player integrado
+│   └── ui/                # SearchInput, GenreFilter, SectionHeader
+├── lib/                   # Utilitários, clients (Supabase, Spotify, YouTube)
+├── store/                 # Zustand stores
+├── types/                 # TypeScript types
+└── __tests__/             # Testes unitários
+```
 
-## Deploy on Vercel
+## Gêneros Brasileiros Suportados
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Gênero       | Cor do tema  |
+| ------------ | ------------ |
+| Trap BR      | Rosa         |
+| Funk         | Laranja      |
+| Indie BR     | Roxo         |
+| MPB          | Azul         |
+| Sertanejo    | Amarelo      |
+| Pagode       | Verde        |
+| Rap BR       | Vermelho     |
+| Pop BR       | Pink         |
+| Rock BR      | Violeta      |
+| Bossa Nova   | Ciano        |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Próximos Passos
+
+1. Configurar as Client IDs do Spotify e Google para dados reais
+2. Implementar autenticação social (Google + Spotify) via Supabase Auth
+3. Criar esquema do banco para persistência de Camps dos usuários
+4. Adicionar sistema de likes e compartilhamento
+5. Implementar PWA para experiência mobile nativa
+
+## Licença
+
+MIT
